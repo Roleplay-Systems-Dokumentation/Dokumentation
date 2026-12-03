@@ -1,0 +1,75 @@
+---
+title: "Einstellungstestsystem"
+description: "Erstelle automatisierte oder manuell geprüfte Einstellungstests per Direktnachricht mit smarter Antwort-Erkennung."
+icon: "clipboard-check"
+tag: "Neues Update"
+---
+
+import BearbeitungLukas from '/snippets/bearbeitung-lukas.mdx';
+
+<Badge color="purple">Team-Aufnahme</Badge> <Badge color="green">Setup-Menü</Badge> <Badge color="blue">DM-Test</Badge>
+
+Das Einstellungstestsystem ermöglicht strukturierte Aufnahmeprüfungen direkt über Discord. Bewerber durchlaufen alle Fragen Schritt für Schritt in einer einzelnen Direktnachricht, während das Team Ergebnisse im Protokoll-Kanal automatisch auswerten lassen oder manuell nachbewerten kann.
+
+## Modul einrichten und bearbeiten
+
+Führe `/einstellungstest_setup` aus. Discord öffnet eine **ephemere Nachricht**, die nur für Administratoren sichtbar ist. Der Einrichtungsfortschritt (`0/5` bis `5/5`) zeigt dir jederzeit an, welche Pflichtpunkte noch fehlen.
+
+<Tabs>
+  <Tab title="Via Discord-Befehl" icon="discord">
+    <Steps>
+      <Step title="Setup-Menü öffnen">
+        Führe `/einstellungstest_setup` aus, um das interaktive Setup-Dashboard zu öffnen. Alle Änderungen werden automatisch gespeichert.
+      </Step>
+      <Step title={"Rollen & Kanäle festlegen"}>
+        Wähle unter **Rollen & Kanäle** die **Verwaltungsrolle**, die **Rolle bei Bestehen**, optional eine **Entzugsrolle** (bei Annahme, Ablehnung oder beidem) sowie den **Testpanel-** und **Protokoll-Kanal**.
+      </Step>
+      <Step title="Fragen anlegen">
+        Öffne **Fragen verwalten** und erstelle bis zu **8 Fragen** (Standard) bzw. **15 Fragen** (VIP) aus den Typen **Texteingabe**, **Dropdown**, **Mehrfachauswahl** und **Ja / Nein**. Über **Erkennung testen** kannst du Textantworten vorab prüfen.
+      </Step>
+      <Step title={"Regeln festlegen & Panel senden"}>
+        Konfiguriere unter **Einstellungen** Bewertungsmodus, Bestehensgrenze, Cooldown und Versuchslimit. Passe bei Bedarf über **Panel-Texte** Titel und Beschreibung an und klicke auf **Panel veröffentlichen**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Im Web-Dashboard" icon="sliders">
+    Im Dashboard kannst du eine bestehende Konfiguration (`Einstellungstest`) anpassen. Die Ersteinrichtung und das Veröffentlichen des Panels erfolgen über `/einstellungstest_setup`.
+  </Tab>
+</Tabs>
+
+## Kernfunktionen im Überblick
+
+<CardGroup cols={3}>
+  <Card title="Nahtloser DM-Test" icon="message-square">
+    Teilnehmer starten per Panel-Button oder `/einstellungstest_bewerbung` und beantworten alle Fragen auf einer einzelnen DM-Nachricht mit Zurück- und Abbruch-Funktion.
+  </Card>
+
+  <Card title="Smarte Auswertung" icon="sparkles">
+    Textantworten werden mit Umlaut-Toleranz, Tippfehler-Erkennung, Zahlenabgleich, Negationsschutz und optionalen Schlüsselwörtern (`kw:`) bewertet.
+  </Card>
+
+  <Card title="Manuelle Prüfung" icon="user-check">
+    Im manuellen Modus können Prüfer im Protokoll-Kanal einzelne Antworten nachbewerten und Bewerber direkt oder mit Begründung annehmen beziehungsweise ablehnen.
+  </Card>
+</CardGroup>
+
+## Befehle & Teilnehmer-Flow
+
+- `/einstellungstest_setup` — Öffnet das Konfigurations-Dashboard (nur für Administratoren).
+- `/einstellungstest_bewerbung` — Startet den Einstellungstest direkt per Direktnachricht.
+- `/einstellungstest_status` — Zeigt den aktuellen Status, das letzte Ergebnis, genutzte Versuche und eventuelle Wartezeiten an.
+- **Öffentliches Testpanel:** Bietet die Buttons **Test per DM starten** und **Mein Status** direkt im gewählten Server-Kanal.
+
+## Einstellungen & Parameter
+
+- **Bewertungsmodus:** Wähle zwischen **Automatisch** (sofortige Ergebnis- & Rollenvergabe nach Bestehensgrenze) und **Manuelle Prüfung** (Entscheidung durch das Team im Protokoll-Kanal).
+- **Antwort-Erkennung (`Smart`, `Streng`, `Locker`):** Steuert die Toleranz bei Freitextantworten. Mehrere gültige Musterlösungen lassen sich mit `|` trennen; mit `kw: Begriff1, Begriff2` prüfst du gezielt auf Pflichtbegriffe.
+- **Grenze, Cooldown & Versuche:** Bestehensgrenze (`1–100%`), Wartezeit nach Nichtbestehen (`0–720 Stunden`) und maximale Versuche pro Nutzer (`0–50`, `0 = unbegrenzt`).
+- **Team-Ping & Feedback:** Legt fest, ob die Verwaltungsrolle bei manuellen Abgaben gepingt wird und ob Bewerber ihre Prozentauswertung sehen.
+- **Teilnehmer-Verwaltung:** Über **Bewerbungen** im Setup lassen sich einzelne Nutzer (Status & Cooldown) wieder zurücksetzen.
+
+## Wichtige Hinweise
+
+- Achte darauf, dass die Bot-Rolle in der Server-Rollenhierarchie **über** der Bestehens- und Entzugsrolle steht, damit Rollen automatisch vergeben oder entfernt werden können.
+- Teilnehmer müssen in ihren Discord-Privatsphäre-Einstellungen Direktnachrichten von Servermitgliedern aktiviert haben.
+- Übersteigt eine gespeicherte Fragenliste nach Ablauf eines VIP-Status das Standard-Limit von 8 Fragen, muss die Anzahl im Setup wieder angepasst werden.

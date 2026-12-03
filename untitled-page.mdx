@@ -1,0 +1,75 @@
+---
+title: "Bewerbungssystem"
+description: "Verwalte mehrere Ausschreibungen mit individuellen Fragen, Rollenlogik, Bewerbungsphasen und Dashboard-Anbindung."
+icon: "file-text"
+tag: "Neues Update"
+---
+
+import BearbeitungLukas from '/snippets/bearbeitung-lukas.mdx';
+
+<Badge color="purple">Recruiting</Badge> <Badge color="green">Setup-Menü</Badge> <Badge color="blue">Dashboard-API</Badge>
+
+Das Bewerbungssystem ermöglicht mehrere parallele Ausschreibungen auf einem Server mit validierten Antworttypen, individuellen Rollenvoraussetzungen, einem integrierten Management-Menü sowie zeitgesteuerten Bewerbungsphasen.
+
+## Modul einrichten und bearbeiten
+
+Führe `/bewerbung_setup` aus. Discord öffnet eine **ephemere Nachricht**, die nur für Administratoren sichtbar ist. Der Fortschrittsbalken (`0/4` bis `4/4`) begleitet dich durch alle Pflichtschritte.
+
+<Tabs>
+  <Tab title="Via Discord-Befehl" icon="discord">
+    <Steps>
+      <Step title="Setup-Menü öffnen">
+        Führe `/bewerbung_setup` aus. Alle Änderungen werden direkt in der Server-Konfiguration gespeichert.
+      </Step>
+      <Step title={"Rolle & Kanäle festlegen"}>
+        Wähle unter **Rolle & Kanäle** die **Verwaltungsrolle**, den **Panel-Kanal** und den **Protokoll-Kanal**.
+      </Step>
+      <Step title={"Ausschreibungen & Fragen anlegen"}>
+        Erstelle unter **Ausschreibungen verwalten** bis zu **3 Ausschreibungen** mit je **8 Fragen** (Standard) bzw. **5 Ausschreibungen** mit je **15 Fragen** (VIP). Pro Ausschreibung lassen sich Status, Rollenvoraussetzungen sowie Rollenvergabe und -entzug konfigurieren.
+      </Step>
+      <Step title={"Regeln anpassen & Panel senden"}>
+        Lege unter **Regeln & Einstellungen** Cooldown, Versuchslimit, Mehrfach-Bewerbungen, Team-Ping und DM-Bestätigung fest. Passe optional **Panel-Texte** an und klicke auf **Panel veröffentlichen**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Im Web-Dashboard" icon="sliders">
+    Konfigurationen und Ergebnisse werden automatisch über zwei getrennte API-Ordner (`Bewerbungen_Configs` und `Bewerbungen_Results`) synchronisiert. Änderungen im Dashboard — inklusive **Panel senden** (`send_panel`) sowie Annahme/Ablehnung über die Ergebnis-Warteschlange — werden vom Bot innerhalb weniger Sekunden automatisch ausgeführt.
+  </Tab>
+</Tabs>
+
+## Kernfunktionen im Überblick
+
+<CardGroup cols={3}>
+  <Card title="Mehrere Ausschreibungen" icon="layers">
+    Biete mehrere Positionen parallel an. Bewerber wählen per DM-Auswahlpanel oder direkt per `/bewerben` mit Autocomplete die gewünschte Stelle.
+  </Card>
+
+  <Card title="9 Validierte Fragetypen" icon="list-checks">
+    Nutze Kurztext, Langtext, Zahl, Link/URL, E-Mail, Datum, Ja/Nein, Dropdown und Mehrfachauswahl — wahlweise als Pflicht- oder optionale Frage.
+  </Card>
+
+  <Card title="Bewerbungsphasen" icon="megaphone">
+    Starte und beende über `/bewerbungen_phase` übersichtliche Bewerbungsphasen mit Banner, Mustertext-Platzhaltern, Ping-Auswahl und Zeitfenster.
+  </Card>
+</CardGroup>
+
+## Befehle im Überblick
+
+- `/bewerbung_setup` — Öffnet das interaktive Einrichtungs-Dashboard (nur Administratoren).
+- `/bewerben [ausschreibung]` — Startet die Bewerbung per Direktnachricht (mit Ausschreibung direkt, ohne Angabe über ein DM-Auswahlpanel).
+- `/bewerbung_status` — Zeigt dem Mitglied alle eigenen Bewerbungen, deren Status und eventuelle Cooldowns.
+- `/bewerbungen_management` — Öffnet das Management-Menü für Prüfer (mit Status-/Ausschreibungsfiltern, `< Seite` / `Seite >`-Navigation und Annahme/Ablehnung mit optionaler Begründung).
+- `/bewerbungen_phase` — Steuert Bewerbungsphasen inklusive Ziel-Kanal, Ping, Ausschreibungsauswahl, Textvorlage und automatischem Ablauf-Zeitfenster.
+
+## Einstellungen, Rollen & Phasen
+
+- **Rollen pro Ausschreibung:** Definiere **vorausgesetzte Rollen** (`Alle` oder `Mindestens eine` erforderlich), **Vergaberollen bei Annahme**, **Vergaberollen bei Ablehnung** sowie einen optionalen **Rollenentzug** (`Nie`, `Bei Annahme`, `Bei Ablehnung`, `Bei beidem`).
+- **Regeln & Limits:** Konfiguriere Wartezeit nach Ablehnung (`0–720 Stunden`), maximale Versuche pro Stelle (`0–50`), ob mehrere offene Bewerbungen gleichzeitig erlaubt sind, Team-Pings bei Abgabe und DM-Bestätigungen.
+- **Bewerbungsphasen (`/bewerbungen_phase`):** Phasen-Daten werden getrennt im Ordner `Bewerbungen_Phase` gespeichert, ohne bestehende Config- oder Ergebnis-Dateien zu verändern. Im Nachrichten-Modal wird der Standard-Mustertext automatisch vorgeladen und unterstützt die Platzhalter `{server}`, `{ausschreibungen}`, `{anzahl}`, `{zeitfenster}`, `{start}`, `{ende}` und `{ping}`.
+- **Dashboard-Panel-Steuerung:** Setzt das Dashboard `send_panel` auf `true`, sendet der Bot das öffentliche Panel und setzt den Wert anschließend wieder auf `false`. Schlägt der Versand fehl, wird zusätzlich `send_panel_error` mit der genauen Ursache hinterlegt.
+
+## Wichtige Hinweise
+
+- Stelle sicher, dass die Bot-Rolle über allen Rollen steht, die bei Annahme oder Ablehnung vergeben beziehungsweise entzogen werden sollen.
+- Für das Management (`/bewerbungen_management`) und die Phasen-Steuerung (`/bewerbungen_phase`) ist neben Administratoren ausschließlich die konfigurierte Verwaltungsrolle berechtigt.
+- Bei zeitlich begrenzten Bewerbungsphasen beendet der Bot die Phase automatisch nach Ablauf des Zeitfensters und aktualisiert die Ankündigungsnachricht.
