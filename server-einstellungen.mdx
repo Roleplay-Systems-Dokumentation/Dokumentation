@@ -1,7 +1,51 @@
 ---
 title: "Server-Einstellungen"
-icon:
-  name: "settings"
-  style: "regular"
-  library: "tabler"
+description: "Konfiguriere Sprache, Roblox-Unterstützung, Broadcast-Kanal und zentrale Serveroptionen."
+icon: "settings"
 ---
+
+Die zentralen Server-Einstellungen gelten für alle Module des Bots. Die Erstkonfiguration erfolgt direkt nach dem Beitritt oder über den zentralen Setup-Befehl.
+
+## Zentrale Einstellungen
+
+<CardGroup cols={2}>
+  <Card title="Sprache" icon="language">
+    Wähle Deutsch oder Englisch für die Bot-Nachrichten.
+  </Card>
+  <Card title="Roblox-Unterstützung" icon="gamepad-2">
+    Aktiviere die Roblox-Funktionen, wenn dein Roleplay-System mit Roblox verbunden ist.
+  </Card>
+  <Card title="Broadcast-Kanal" icon="megaphone">
+    Wähle einen Kanal für wichtige Ankündigungen, Wartungsinfos und Produktupdates.
+  </Card>
+  <Card title="BETA-Funktionen" icon="flask">
+    Entscheide, ob dein Server experimentelle BETA-Funktionen erhalten soll.
+  </Card>
+</CardGroup>
+
+## Einrichtung
+
+<Steps>
+  <Step title="Setup öffnen">
+    Führe `/setup` aus, wenn dein Serverberechtigt ist. Alternativ verwende das automatische Einrichtungsmenü nach dem Bot-Beitritt.
+  </Step>
+  <Step title="Server auswählen">
+    Bei Mehrfach- oder VIP-Konfigurationen wähle zuerst den Server oder RP-Bereich aus.
+  </Step>
+  <Step title="Einstellungen wählen">
+    Konfiguriere Sprache, Roblox-Nutzung, Broadcast-Kanal und BETA-Features.
+  </Step>
+  <Step title="Speichern">
+    Bestätige die Auswahl. Der Bot übernimmt die Einstellungen für die entsprechenden Module.
+  </Step>
+</Steps>
+
+## Berechtigungen
+
+- `<Server verwalten>` ist für die zentrale Einrichtung erforderlich.
+- Der Bot sollte Nachrichten senden und in den ausgewählten Kanal posten dürfen.
+- Für Rollen- oder Kanaländerungen müssen entsprechende Bot-Rechte gesetzt sein.
+
+<Warning>
+  Wenn der Broadcast-Kanal gelöscht oder der Zugriff des Bots entfernt wird, können keine Broadcast-Nachrichten zugestellt werden. Wähle einen dauerhaft verwendeten Kanal.
+</Warning>

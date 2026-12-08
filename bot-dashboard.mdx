@@ -1,0 +1,82 @@
+---
+title: "Bot-Dashboard"
+description: "Melde dich im Web-Dashboard an und verwalte die vorhandenen Module deiner Discord-Server."
+icon: "layout-dashboard"
+sidebarTitle: "Dashboard"
+---
+
+Das Bot-Dashboard ist die zentrale Weboberfläche für Konfigurationen, Auswertungen und verfügbare Serverdaten.
+
+## Zugriff erhalten
+
+Du benötigst einen Discord-Account mit Serververwaltungsrecht oder eine ausdrücklich freigegebene Dashboard-Berechtigung.
+
+<Steps>
+  <Step title="Dashboard öffnen">
+    Öffne [systems.nrw-roleplay.de](https://systems.nrw-roleplay.de).
+  </Step>
+  <Step title="Mit Discord anmelden">
+    Melde dich mit dem Discord-Account an, der Mitglied des Servers ist.
+  </Step>
+  <Step title="Rechtstexte bestätigen">
+    Beim ersten Zugriff bestätigst du die angezeigten Nutzungsbedingungen und Datenschutzhinweise.
+  </Step>
+  <Step title="Server auswählen">
+    Wähle einen Server, auf dem du berechtigt bist und auf dem der Bot vorhanden ist.
+  </Step>
+</Steps>
+
+## Dashboard-Bereiche
+
+<CardGroup cols={2}>
+  <Card title="Moderation" icon="shield">
+    Bestrafungen, Anti-Bot, Entbannungen und Verifikation verwalten.
+  </Card>
+  <Card title="Team & Support" icon="users">
+    Tickets, Aktivitätschecks, Schichten und Teamlisten auswerten.
+  </Card>
+  <Card title="Team-Management" icon="clipboard-check">
+    Einstellungstests, Bewerbungen und öffentliche Bewerbungsseiten verwalten.
+  </Card>
+  <Card title="Roleplay" icon="gamepad-2">
+    RP-Status, Serverstatus, Ingame-Hilfe, Personen und Fahrzeuge konfigurieren.
+  </Card>
+</CardGroup>
+
+## Module einrichten
+
+<Note>
+  Das Dashboard ist primär für bestehende Konfigurationen gedacht. Neue Module werden in der Regel über ihren Discord-Slash-Befehl aktiviert.
+</Note>
+
+Die Einstellungen werden in Tabs gegliedert:
+
+- **Übersicht oder Listen:** Zeigen aktive Daten, Verlauf oder Auswertungen.
+- **Einstellungen:** Editieren vorhandene Modulkonfigurationen.
+- **Statistik:** Fasst Schichten, Tickets, Aktivität oder Cases zusammen.
+- **Server:** Verwaltet Zugriffe, Mitgliederinformationen und API-Keys.
+
+<Warning>
+  Speichere Änderungen erst nach einer vollständigen Prüfung. Berechtigungen, Kanäle und Rollen können direkt die laufende Serverfunktion beeinflussen.
+</Warning>
+
+## Zugriffe verwalten
+
+Unter **Server → Zugriffe** können berechtigte Administratoren weitere Dashboard-Benutzer freigeben. Der Zugriff kann nur auf bestimmte Funktionen oder Bereiche beschränkt sein.
+
+## Häufige Probleme
+
+<AccordionGroup>
+  <Accordion title="Mein Server wird nicht angezeigt">
+    Prüfe, ob du in Discord die Berechtigung **Administrator** oder **Server verwalten** hast und ob der Bot dem Server beigetreten ist.
+  </Accordion>
+  <Accordion title="Ich kann ein Modul nicht aktivieren">
+    Öffne den zugehörigen `/setup`- oder Modul-Slash-Befehl in Discord. Das Web-Dashboard aktiviert neue Module nicht.
+  </Accordion>
+  <Accordion title="Meine Änderungen werden nicht angezeigt">
+    Lade den Serverbereich neu und prüfe, ob eine Save-Bestätigung erscheint. Daten, die ausschließlich vom Bot geschrieben werden, sind im Dashboard teilweise nur lesbar.
+  </Accordion>
+  <Accordion title="Ich habe kein Schreibrecht">
+    Dein Konto besitzt möglicherweise nur eine eingeschränkte Freigabe, etwa für Bewerbungen oder das Lesen von Daten. Eine Serververwaltung muss den Schreibzugriff ändern.
+  </Accordion>
+</AccordionGroup>
