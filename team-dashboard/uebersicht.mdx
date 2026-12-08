@@ -1,17 +1,68 @@
 ---
-title: "Team-Dashboard "
+title: "Team-Dashboard"
+description: "Richte den zentralen Team-Zugang ein und verwalte dein Team aus einer übersichtlichen Oberfläche."
+icon: "users"
 ---
 
-Das Team-Dashboard ist ein zentraler Ort für dein Team. 
+Das Team-Dashboard bietet berechtigten Teammitgliedern einen zentralen Zugang zu Teamfunktionen. Welche Funktionen für deinen Server sichtbar sind, hängt von den konfigurierten Rollen und Berechtigungen ab.
 
-# Was ist das Team-Dashboard?
+## Voraussetzungen
 
-Im Team-Dashboard kan dein Team sich abmelden, chaten, Daten abrufen, verwarnen, Nutzer ID's bekomen und vieles mehr
+- Du brauchst einen Discord-Account.
+- Der Bot muss auf deinem Server vorhanden sein.
+- Der Server muss für das Team-Dashboard freigegeben sein.
+- Deine Rolle muss für den jeweiligen Bereich berechtigt sein.
 
-# Wie kome ich zum Team-Dashboard?
+<Warning>
+  Serververwaltungen dürfen den Zugang nicht an beliebige Personen vergeben. Prüfe vor der Freigabe Rollen und Teambereiche.
+</Warning>
 
-mit diesem Link [https://teams.nrw-roleplay.de/](https://teams.nrw-roleplay.de/), der Eigentümer des Servers mus das Team-Dashboard freigeben damit das Team auf das Team-Dashboard zugreifen kan 
+## Dashboard öffnen
 
-# Support-Server
+<Steps>
+  <Step title="Team-Dashboard aufrufen">
+    Öffne [teams.nrw-roleplay.de](https://teams.nrw-roleplay.de/).
+  </Step>
+  <Step title="Mit Discord anmelden">
+    Melde dich mit deinem Discord-Account an und bestätige die angezeigten Zugriffsrechte.
+  </Step>
+  <Step title="Server auswählen">
+    Wähle den Server aus, für den dein Team zugelassen wurde.
+  </Step>
+  <Step title="Bereich öffnen">
+    Öffne den Bereich, den deine Rolle berechtigt. Nicht freigegebene Bereiche werden nicht angezeigt.
+  </Step>
+</Steps>
 
-Fals du ein Teschnichen fehler findest kanst du ihn bei unserem Support-Server melden, Support-Server: [https://discord.gg/roleplay-systems](https://discord.gg/roleplay-systems)
+## Zugriff verwalten
+
+Der Serverbesitzer oder ein entsprechend berechtigter Administrator legt fest, ob ein Server das Team-Dashboard verwenden darf. Änderungen an Rollen, Freigaben oder Teambereichen werden serverseitig verwaltet.
+
+<Note>
+  Wenn dein Server zwar in der Serverliste erscheint, du aber keine Daten siehst, prüfe deine Discord-Rolle und den aktuellen Aktivierungsstatus. Melde anhaltende Probleme dem Support.
+</Note>
+
+## Sicherheit
+
+- Verwende keine geteilten Discord-Accounts.
+- Gib niemals Sitzungslinks oder Zugangscookies weiter.
+- Melde verdächtige Zugriffe oder ungewohnte Aktionen über den Supportserver.
+- Stelle die Bot-Rolle über Rollen, die das Team-Dashboard verwalten soll.
+
+## Häufige Probleme
+
+<AccordionGroup>
+  <Accordion title="Mein Server wird nicht angezeigt">
+    Prüfe, ob du Mitglied des Servers bist und ob dein Discord-Konto die erforderlichen Serverrechte besitzt. Der Server muss außerdem für das Team-Dashboard freigegeben sein.
+  </Accordion>
+  <Accordion title="Ich sehe keine Teamdaten">
+    Deine Rolle besitzt möglicherweise keinen Zugriff auf den gewünschten Bereich. Lass eine berechtigte Person die Freigabe prüfen.
+  </Accordion>
+  <Accordion title="Die Anmeldung schlägt fehl">
+    Lade die Seite neu, melde dich erneut mit Discord an und prüfe, ob Popup- oder Drittanbieterblocker den Login verhindern.
+  </Accordion>
+</AccordionGroup>
+
+<Card title="Support erhalten" icon="headset" horizontal href="/discord">
+  Melde technische Probleme oder Zugriffsfehler auf dem Roleplay Systems Discord-Server.
+</Card>
